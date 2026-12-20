@@ -1,0 +1,36 @@
+{
+  "name": "uni-course",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "author": {
+    "name": "mzwing"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter @uni-course/server dev",
+    "dev:web": "pnpm --filter @uni-course/web dev",
+    "build": "pnpm --filter @uni-course/core build && pnpm --filter @uni-course/web build && pnpm --filter @uni-course/server build",
+    "start": "pnpm --filter @uni-course/server start",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "knip": "knip",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && pnpm -r typecheck",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@mzwing/oxc-config": "^0.2.0",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint-plugin-solid": "^0.20.1",
+    "knip": "^6.56.2",
+    "oxfmt": "~0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@12.28.0"
+}

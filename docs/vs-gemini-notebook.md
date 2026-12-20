@@ -1,0 +1,36 @@
+# UniCourse vs. Gemini Notebook
+
+[Gemini Notebook](https://notebook.google/) (formerly NotebookLM) inspired UniCourse's source-grounded workflow, but the two tools solve different problems. Gemini Notebook is a cloud-hosted research and content-transformation workspace integrated into the Google ecosystem. UniCourse is a local-first workbench built specifically for university STEM course preview, active review, and quantitative problem solving.
+
+## At a Glance
+
+| Dimension                   | Gemini Notebook                                                                                  | UniCourse                                                                                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Primary target              | General-purpose source-grounded research and study                                               | University STEM course preview, review, and problem practice                                                                                                             |
+| Knowledge organization      | Source collection per notebook with ad hoc synthesis                                             | Persistent hierarchical `PageIndex` syllabus tree linking slides, textbooks, notes, homework, exams, answer keys, and recordings                                         |
+| STEM-hostile PDFs and media | Cloud multimodal ingestion geared toward clean documents, web pages, Drive files, and YouTube    | `pdftoppm` page rendering, Symbol-font `PUA` corruption detection, bitmap problem/figure bounding-box cropping, and on-demand raw `ffmpeg` audio slicing                 |
+| Core study artifact         | Audio/Video Overviews, Mind Maps, Slide Decks, Infographics, Flashcards, Quizzes, and Reports    | Annotated two-column `CUES / NOTES` Cornell handouts with active-recall masking, `cornell.typ` Typst export, and compiled PDF                                            |
+| Citation and provenance     | Inline passage quotes in chat; whole-source lists on many Studio outputs                         | Coordinate-validated citations separating evidence, answer, and derivation, opening a muted evidence drawer with page bounding boxes or exact media timestamps           |
+| Practice and verification   | Source-derived quizzes and flashcards without a persistent error ledger or math execution checks | Typed and handwritten solution grading, persistent weakness ledger, prerequisite-weighted study plans, and `node:vm` JS sandbox math verification for generated problems |
+| Deployment and privacy      | Zero-setup Google Cloud SaaS with web, mobile, and Gemini app sync                               | Single-user local SQLite + `FTS5`/`jieba` + `sqlite-vec` workbench routed through a user-configured `magpie` gateway                                                     |
+
+## Where UniCourse Has an Edge
+
+- **Syllabus-centric `PageIndex` backbone**: Cross-links heterogeneous course files (`textbook`, `slides`, `notes`, `homework`, `exam`, `answer_key`, `audio`, `video`) onto a single `chapter` / `section` / `concept` / `derivation` / `example` tree shared by handouts, study plans, Q&A, and practice, instead of treating sources as a flat file list.
+- **Resilience to STEM-hostile files and raw lecture recordings**: Renders PDF pages with `pdftoppm`, detects Private Use Area (`PUA`) font encoding corruption common in legacy PowerPoint math slides, visually splits and crops bitmap homework and exam problems while matching normalized problem numbers (`8-12(c)`, `8.12c`) to answer keys, and slices original audio with `ffmpeg` for direct multimodal listening.
+- **Exam-oriented Cornell handouts and Typst typesetting**: Synthesizes lectures, worked examples, and personal weak spots into two-column `CUES / NOTES` handouts using structured annotations (wavy and double underlines, emphasis dots, red circles, yellow highlights, margin callouts, key formula boxes, and pitfall boxes). Supports one-click active-recall masking, editable `cornell.typ` export, and direct PDF compilation.
+- **Strict provenance and numerically verified practice loop**: Separates source evidence, final answers, and derivations while checking citation bounds against real files and page or time ranges. Original page crops and muted media timestamps open on demand in the evidence drawer without crowding the reading view. Typed or handwritten solutions feed into a persistent weakness ledger, and AI-generated practice problems must pass JavaScript numeric verification in `node:vm` before they are saved or shown.
+- **Local-first data ownership and model control**: Keeps course files, image crops, and hybrid indexes (`FTS5` + `sqlite-vec`) on disk inside a local SQLite database, avoiding cloud source caps or third-party retention of copyrighted textbooks and classroom recordings. Works with any OpenAI-compatible multimodal and embedding model exposed through a `magpie` gateway.
+
+## Where Gemini Notebook Has an Edge
+
+- **Zero-setup cloud access and cross-device sync**: Opens directly in web and mobile apps with a Google account and syncs across the Gemini app and Google Search. UniCourse requires local dependencies (`Node.js`, `pnpm`, `poppler`, `ffmpeg`, `typst`) and a configured `magpie` gateway.
+- **Broad Studio media transformations**: Produces multi-host and interactive Audio Overviews, narrated Video Overviews, editable Slide Decks, Infographics, and interactive Mind Maps for passive or visual review—output formats UniCourse does not build.
+- **Ecosystem connectors and collaboration**: Connects directly to Google Docs, Google Slides, web URLs, and YouTube videos, and supports shared notebooks with team permissions. UniCourse ingests local files and directories for a single user on `127.0.0.1:3847`.
+- **Domain generality and cloud data analysis**: Suits open-ended literature reviews, humanities, policy and legal reading, and general spreadsheet or data-table analysis inside a cloud code sandbox. UniCourse's `PageIndex` schema, Cornell markup, and numeric verification loop are tuned for structured coursework and quantitative STEM subjects.
+- **Managed ingestion compute**: Runs indexing on Google's infrastructure so uploaded sources become queryable quickly without local setup. UniCourse performs VLM tree building, visual problem splitting, and dual text/visual embeddings up front, consuming user gateway tokens and local preprocessing time.
+
+## Choosing Between Them
+
+- **Pick Gemini Notebook** when you need fast browser/mobile access, audio or video summaries, team sharing, or broad research across Google Drive, web pages, and non-STEM material.
+- **Pick UniCourse** when you want all messy files from a STEM course organized onto a chapter tree, printable Cornell review handouts with active recall, exact page/timestamp proof on demand, and a math-verified practice loop stored locally.
