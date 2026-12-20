@@ -39,4 +39,4 @@ See [UniCourse vs. Gemini Notebook](./docs/vs-gemini-notebook.md) for a detailed
 
 ## License
 
-MIT
+AGPL-3.0
